@@ -14,7 +14,9 @@ that isn't FV's. That fallback is a safety net, not something on screen today.
 | ----------------------- | --------------- | ------------------------------------ |
 | `kitchen-green.jpg`     | hero            | Work gallery                         |
 | `doors-black.jpg`       | services 01     | Services — Bespoke joinery           |
-| `bathroom.jpg`          | services 02     | Services — Building and renovation   |
+| `bathroom-1.jpg`        | —               | Work gallery (carousel, first frame)  |
+| `bathroom-2.jpg`        | services 02     | Services — Building and renovation    |
+| `bathroom-3.jpg`        | —               | Work gallery (carousel)               |
 | `decking.jpg`           | services 03     | Services — Finishes and outdoor      |
 | `garden-room-wide.jpg`  | full-bleed band | —                                    |
 | `garden-room-cedar.jpg` | mosaic (wide)   | Work gallery                         |
@@ -57,6 +59,21 @@ gallery, which lays every job out as a 3:2 row.
 originals live in `source-photos/` at the app root, outside `public/`, so they
 are never served to browsers.
 
+## The bathroom carousel
+
+The bathroom job is shown as a carousel of three angles rather than one photo.
+Set `gallery` on any entry in `WORK` (in `app/site.ts`) to do the same for
+another job:
+
+```ts
+gallery: [{ src: "/work/x-1.jpg", alt: "..." }, ...]
+```
+
+Only worth it when the extra frames show something the first one cannot. Every
+frame is centre-cropped to **3:2**, same as a normal gallery row, so check each
+one survives that crop. Slides after the first are lazy-loaded and only fetch
+when swiped to.
+
 ## Related folders
 
 `public/before-after/` holds the before-and-after pairs, which are still
@@ -72,3 +89,12 @@ that survives a 3:2 crop is what to aim for.
 
 Write what the photo actually shows, not a keyword list. It's read aloud by
 screen readers and shown if the image fails to load.
+
+## Promotional flyer
+
+`public/promo/kitchen-makeover.jpg` is the client's kitchen makeover flyer,
+shown as the featured offer under the home hero and linked to the quote form.
+It is not part of `WORK`. To replace it, overwrite the file with a new JPG at
+the same 4:5 proportion, then update the price and small print in the offer
+section of `app/page.tsx` (and in the hero link above it) so the copy matches
+the flyer. The original PNG is in `source-photos/promo.png`.

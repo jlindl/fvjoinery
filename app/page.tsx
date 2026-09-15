@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ImageReveal,
@@ -74,6 +75,23 @@ export default function Home() {
                 </a>
               </div>
             </Reveal>
+            {/* Points at the offer below the fold, so it is seen on first
+                entry without a banner sitting over the hero. */}
+            <Reveal delay={0.34}>
+              <a
+                href="#kitchen-offer"
+                className="group mt-7 inline-flex items-center gap-2 text-sm text-white/70"
+              >
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                <span>
+                  Current offer:{" "}
+                  <span className="border-b border-white/25 pb-0.5 font-semibold text-white transition-colors group-hover:border-white">
+                    kitchen makeovers from £1,795
+                  </span>
+                </span>
+                <ArrowGlyph />
+              </a>
+            </Reveal>
           </div>
 
           <div className="lg:col-span-5">
@@ -108,6 +126,82 @@ export default function Home() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ========================= KITCHEN OFFER ========================= */}
+      {/* The client's flyer, placed as a featured promotion straight under the
+          hero. It sits in a card on paper rather than as a full-bleed band, so
+          it reads as an offer beside the site rather than a takeover of it.
+          The flyer itself and the button both go to the quote form. */}
+      <section
+        id="kitchen-offer"
+        aria-labelledby="kitchen-offer-title"
+        className="scroll-mt-20 bg-paper pt-14 sm:pt-16"
+      >
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <Reveal>
+            <div className="card overflow-hidden shadow-card">
+              <div className="grid lg:grid-cols-12">
+                <Link
+                  href="/contact#quote"
+                  aria-label="Kitchen makeover offer. Request a free quote"
+                  className="group relative block bg-ink lg:col-span-5"
+                >
+                  <Image
+                    src="/promo/kitchen-makeover.jpg"
+                    alt="Before and after of a kitchen: the same units with oak doors, then with sage green doors. Refresh your kitchen without the cost of a full refit. Kitchen makeovers from £1,795, supply and fitting included. Made-to-measure doors, panels and plinths, handleless styles, soft-close options. Free initial photo estimate, Leicester and across the Midlands."
+                    width={1122}
+                    height={1402}
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    priority
+                    className="h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+                  />
+                </Link>
+
+                <div className="flex flex-col justify-center p-7 sm:p-10 lg:col-span-7 lg:p-14">
+                  <Eyebrow>Current offer</Eyebrow>
+                  <h2
+                    id="kitchen-offer-title"
+                    className="mt-6 max-w-xl text-balance font-display text-[2rem] font-semibold leading-[1.05] tracking-[-0.03em] text-ink sm:text-[2.6rem]"
+                  >
+                    Refresh your kitchen
+                    <span className="text-muted"> without a full refit.</span>
+                  </h2>
+                  <p className="mt-5 font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+                    Makeovers from £1,795
+                    <span className="font-body text-base font-normal text-muted sm:text-lg">
+                      , supply and fitting included.
+                    </span>
+                  </p>
+                  <p className="mt-4 max-w-lg text-pretty text-[1.02rem] leading-[1.7] text-muted">
+                    Keep the units you have and replace what you see: new
+                    made-to-measure doors, panels and plinths, with handleless
+                    and soft-close options. Worktops, sinks and taps,
+                    extractors and splashbacks can be added on top.
+                  </p>
+                  <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <Link href="/contact#quote" className="btn btn-primary">
+                      Request a free quote
+                    </Link>
+                    <a
+                      href={WHATSAPP_HREF}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="btn btn-ghost group"
+                    >
+                      <WhatsAppGlyph className="h-[18px] w-[18px]" />
+                      Send a photo for an estimate
+                    </a>
+                  </div>
+                  <p className="mt-6 text-[0.8rem] leading-[1.6] text-muted">
+                    Price based on a small kitchen. Final quote subject to
+                    survey, sizes and chosen finish.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
