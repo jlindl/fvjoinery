@@ -137,7 +137,10 @@ export default function SiteFooter() {
               Built to the wall you have
             </p>
             <p className="text-[0.68rem] tracking-[0.08em] text-white/55">
-              Powered by Integrate Web Design
+              Website by{" "}
+              <a href="https://www.integrate-tech.co.uk" target="_blank" rel="noopener" className="underline underline-offset-4 hover:text-white">
+                Integrate Tech
+              </a>
             </p>
           </div>
         </div>
