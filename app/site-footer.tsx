@@ -130,7 +130,10 @@ export default function SiteFooter() {
 
         <div className="mt-8 flex flex-col-reverse items-start justify-between gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center">
           <p className="text-[0.72rem] uppercase tracking-[0.12em] text-white/70">
-            © {year} {BUSINESS.name} · {BUSINESS.base}, UK
+            © {year} {BUSINESS.name} · {BUSINESS.base}, UK ·{" "}
+            <Link href="/privacy" className="underline underline-offset-4 hover:text-white">
+              Privacy
+            </Link>
           </p>
           <div className="flex flex-col items-start gap-1 sm:items-end">
             <p className="text-[0.72rem] uppercase tracking-[0.16em] text-white/60">
