@@ -65,7 +65,7 @@ const SECTIONS: { h: string; body: string[] }[] = [
   {
     h: "This website",
     body: [
-      "This website does not use advertising or tracking cookies. Our hosting provider keeps basic technical logs to keep the site running and secure.",
+      "This website does not use advertising cookies. Our hosting provider keeps basic technical logs to keep the site running and secure.",
       "If you click Accept on the cookie banner, we use Google Analytics cookies to see which pages people visit, and they are only set with your consent.",
     ],
   },
