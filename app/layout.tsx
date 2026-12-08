@@ -6,6 +6,8 @@ import ScrollProgress from "./scroll-progress";
 import SiteHeader from "./site-header";
 import SiteFooter from "./site-footer";
 import CallBar from "./call-bar";
+import GoogleAnalytics from "./google-analytics";
+import CookieBanner from "./cookie-banner";
 import { ALL_SERVICES, AREAS, BUSINESS } from "./site";
 
 /* Archivo replaces the previous slab serif: the logo wordmark is a close-set
@@ -112,6 +114,9 @@ export default function RootLayout({
         </main>
         <SiteFooter />
         <CallBar />
+        {/* Google Analytics 4: Consent Mode v2, cookies only after "Accept" in the banner. */}
+        <GoogleAnalytics />
+        <CookieBanner />
       </body>
     </html>
   );

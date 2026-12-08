@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookieSettingsLink } from "./cookie-banner";
 import { AREAS, BUSINESS, NAV, SERVICE_GROUPS } from "./site";
 import {
   InstagramGlyph,
@@ -133,7 +134,9 @@ export default function SiteFooter() {
             © {year} {BUSINESS.name} · {BUSINESS.base}, UK ·{" "}
             <Link href="/privacy" className="underline underline-offset-4 hover:text-white">
               Privacy
-            </Link>
+            </Link>{" "}
+            ·{" "}
+            <CookieSettingsLink className="cursor-pointer uppercase underline underline-offset-4 hover:text-white" />
           </p>
           <div className="flex flex-col items-start gap-1 sm:items-end">
             <p className="text-[0.72rem] uppercase tracking-[0.16em] text-white/60">
