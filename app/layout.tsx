@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: `%s | ${BUSINESS.shortName}`,
   },
   description:
-    "Fitted joinery and building work across Leicestershire and the Midlands. Alcove units, wall panelling, kitchens, bathrooms, renovations and finishes. Free itemised quotes. Free itemised quotes.",
+    "Fitted joinery and building work across Leicestershire and the Midlands. Alcove units, panelling, kitchens, bathrooms and renovations. Free itemised quotes.",
   keywords: [
     "joiner Leicestershire",
     "carpenter Leicester",

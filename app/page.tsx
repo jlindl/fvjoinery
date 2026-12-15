@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -30,6 +31,22 @@ import {
   SectionHeading,
   WhatsAppGlyph,
 } from "./ui";
+
+/* The home page earns nearly all of the site's search traffic, so its title
+   leads with the trade and the city people search for. */
+export const metadata: Metadata = {
+  title: { absolute: "Joiner and Carpenter in Leicester | FV Joinery" },
+  description:
+    "Joiner and carpenter in Leicester and Leicestershire. Alcove units, wall panelling, doors, kitchens, bathrooms and garden rooms built to fit. Free quotes.",
+  openGraph: {
+    title: "Joiner and Carpenter in Leicester | FV Joinery",
+    description:
+      "Joiner and carpenter in Leicester and Leicestershire. Alcove units, wall panelling, doors, kitchens, bathrooms and garden rooms built to fit. Free quotes.",
+    type: "website",
+    locale: "en_GB",
+    siteName: BUSINESS.name,
+  },
+};
 
 export default function Home() {
   return (
@@ -251,8 +268,8 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <SectionHeading
             eyebrow="What we do"
-            title="Three sides to"
-            accent="the same trade."
+            title="Joinery, carpentry and building work"
+            accent="in Leicester and Leicestershire."
             intro="Joinery, the structural work behind it, and the finishes that decide how the whole thing reads. One team, so nothing falls between trades."
           />
 
@@ -291,9 +308,9 @@ export default function Home() {
                     <p className="font-display text-sm font-semibold tracking-tight text-muted">
                       {String(gi + 1).padStart(2, "0")} / {group.caption}
                     </p>
-                    <h3 className="mt-3 font-display text-[1.75rem] font-semibold tracking-[-0.03em] text-ink sm:text-[2.25rem]">
+                    <h2 className="mt-3 font-display text-[1.75rem] font-semibold tracking-[-0.03em] text-ink sm:text-[2.25rem]">
                       {group.title}
-                    </h3>
+                    </h2>
                     <p className="mt-4 max-w-lg text-pretty leading-[1.7] text-muted">
                       {group.summary}
                     </p>
@@ -303,9 +320,9 @@ export default function Home() {
                     {group.items.map((s) => (
                       <StaggerItem key={s.name}>
                         <div className="py-5">
-                          <h4 className="font-display text-[1.05rem] font-semibold tracking-tight text-ink">
+                          <h3 className="font-display text-[1.05rem] font-semibold tracking-tight text-ink">
                             {s.name}
-                          </h4>
+                          </h3>
                           <p className="mt-1.5 max-w-lg text-[0.95rem] leading-[1.65] text-muted">
                             {s.blurb}
                           </p>
